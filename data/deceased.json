@@ -1,0 +1,46 @@
+{
+  "note": "姓名、生卒、照片均取自侵华日军南京大屠杀遇难同胞纪念馆官网与新华社公开报道；照片为官网页外链，版权归原权利人。",
+  "year": 2026,
+  "deceased": [
+    {
+      "name": "潘巧英",
+      "born": "1931",
+      "passed": "2026-01-01",
+      "age": 95,
+      "photo": "https://www.19371213.com.cn/information/news/202601/W020260104616401120938.jpg",
+      "article": "https://www.19371213.com.cn/information/news/202601/t20260104_5756725.html"
+    },
+    {
+      "name": "徐德明",
+      "born": null,
+      "passed": "2026-01-02",
+      "age": 96,
+      "photo": "https://www.19371213.com.cn/information/news/202601/W020260104619783408080.png",
+      "article": "https://www.19371213.com.cn/information/news/202601/t20260104_5756740.html"
+    },
+    {
+      "name": "关舜华",
+      "born": "1925",
+      "passed": "2026-03-18",
+      "age": 101,
+      "photo": "https://www.19371213.com.cn/information/news/202603/W020260319586415734749.png",
+      "article": "https://www.19371213.com.cn/information/news/202603/t20260319_5808693.html"
+    },
+    {
+      "name": "郭秀兰",
+      "born": "1932-10-08",
+      "passed": "2026-10-07",
+      "age": 94,
+      "photo": "https://www.19371213.com.cn/information/news/202610/W020261008623440694862.png",
+      "article": "https://www.19371213.com.cn/information/news/202610/t20261008_5921685.html"
+    },
+    {
+      "name": "阮定东",
+      "born": "1937-05-04",
+      "passed": "2026-12-03",
+      "age": 89,
+      "photo": "https://www.19371213.com.cn/information/news/202612/W020261203617219272192.png",
+      "article": "https://www.19371213.com.cn/information/news/202612/t20261203_6055061.html"
+    }
+  ]
+}

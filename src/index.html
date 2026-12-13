@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<!-- served-by: pages nj1213 (静态首页) / api: worker nj1213-memorial -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1937.12.13 — 2026.12.13 · 南京大屠杀死难者国家公祭日</title>
+<meta name="description" content="南京大屠杀惨案发生89周年，第十三个南京大屠杀死难者国家公祭日。铭记历史，珍爱和平。">
+<style>
+  :root{
+    --ink:#e9e6e1; --dim:#9a948e; --line:rgba(233,230,225,.14);
+    --bone:#d8d2c8; --red:#8c2f2a; --ember:#e8a33d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#0a0a0b;color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Microsoft YaHei",serif;
+    -webkit-font-smoothing:antialiased}
+  body{background:
+    radial-gradient(900px 600px at 50% -8%, #16120f 0%, #0a0a0b 60%, #070708 100%);
+    min-height:100vh}
+  .wrap{max-width:920px;margin:0 auto;padding:72px 22px 96px}
+  header{text-align:center;padding-bottom:44px;border-bottom:1px solid var(--line)}
+  .years{font-size:clamp(20px,3.6vw,30px);letter-spacing:.28em;color:var(--bone);opacity:.92}
+  .years em{font-style:normal;color:var(--red)}
+  h1{font-size:clamp(24px,4.4vw,38px);font-weight:600;letter-spacing:.12em;margin:26px 0 14px}
+  .sub{color:var(--dim);font-size:15px;letter-spacing:.16em;line-height:2}
+  .num{margin:52px 0 10px;text-align:center}
+  .num .big{font-size:clamp(56px,15vw,132px);line-height:1;color:#f2ece3;letter-spacing:.02em;
+    text-shadow:0 0 60px rgba(232,163,61,.16)}
+  .num .cap{color:var(--dim);letter-spacing:.3em;font-size:13px;margin-top:14px}
+  .rule{width:56px;height:1px;background:var(--line);margin:44px auto}
+  section{margin:44px 0}
+  section h2{font-size:15px;letter-spacing:.26em;color:var(--bone);font-weight:500;margin:0 0 20px;
+    padding-left:12px;border-left:2px solid var(--red)}
+  section p{line-height:2.15;font-size:16px;color:#cfc9c1;margin:0 0 14px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:8px}
+  .fact{border:1px solid var(--line);padding:18px 16px;border-radius:2px;background:rgba(255,255,255,.012)}
+  .fact b{display:block;font-size:12px;letter-spacing:.2em;color:var(--dim);font-weight:400;margin-bottom:8px}
+  .fact span{font-size:15px;color:#ded8cf;line-height:1.8}
+  ul{list-style:none;padding:0;margin:0}
+  ul li{position:relative;padding-left:20px;line-height:2.1;color:#cfc9c1;font-size:15px}
+  ul li::before{content:"";position:absolute;left:2px;top:.95em;width:6px;height:1px;background:var(--red)}
+  .quote{border-left:2px solid rgba(232,163,61,.5);padding:6px 0 6px 22px;margin:36px 0;
+    color:#e3d9c9;font-size:clamp(17px,2.4vw,21px);line-height:2.2;letter-spacing:.06em}
+  .quote small{display:block;margin-top:12px;color:var(--dim);font-size:13px;letter-spacing:.16em}
+  /* 烛火 */
+  .candle{display:flex;justify-content:center;margin:56px 0 8px}
+  .candle .body{width:8px;height:64px;background:linear-gradient(#efe6d6,#c9bda6);border-radius:2px;position:relative;opacity:.92}
+  .candle .flame{position:absolute;left:50%;top:-26px;width:14px;height:26px;margin-left:-7px;border-radius:50% 50% 46% 46%;
+    background:radial-gradient(circle at 50% 72%, #fff3d0 0%, var(--ember) 45%, rgba(140,47,42,.9) 78%, rgba(140,47,42,0) 100%);
+    filter:blur(.4px);animation:flick 2.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1) translateY(0);opacity:.92}
+    45%{transform:scale(1.06,.96) translateY(-2px);opacity:1}
+    70%{transform:scale(.96,1.04) translateY(1px);opacity:.85}}
+  footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--line);color:#6f6962;font-size:12.5px;line-height:2}
+  footer a{color:#8f887f}
+  .footer-block{margin-top:22px;padding-top:18px;border-top:1px solid rgba(233,230,225,.07)}
+  .footer-block h3{font-size:12px;letter-spacing:.24em;color:#8f887f;font-weight:400;margin:0 0 10px}
+  .footer-block p{margin:0 0 10px;color:#6f6962;font-size:12.5px;line-height:2}
+  .footer-block a{color:#9a8f7f;text-decoration:none;border-bottom:1px dotted rgba(154,143,127,.45)}
+  .small{font-size:12.5px;color:var(--dim);letter-spacing:.06em}
+  .clock{margin-top:20px;color:var(--dim);font-size:13px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+  .clock .sep{margin:0 8px;opacity:.45}
+  .clock .tz{margin-left:10px;font-size:11px;letter-spacing:.08em;opacity:.55}
+  .countdown{margin-top:10px;font-size:12.5px;letter-spacing:.12em;color:#7f786f;min-height:1.4em}
+  .countdown.today{color:var(--ember);letter-spacing:.16em}
+  .muted{color:#8f887f;font-size:14.5px;letter-spacing:.06em}
+  .small-note{font-size:12.5px;line-height:2;color:#736d66;margin-top:18px}
+  .small-note a{color:#9a8f7f;text-decoration:none;border-bottom:1px solid rgba(154,143,127,.35)}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin:22px 0 6px}
+  .person{border:1px solid var(--line);border-radius:2px;padding:16px 10px 14px;text-align:center;
+    background:rgba(255,255,255,.012);position:relative;filter:grayscale(1);opacity:.82}
+  .person .ava{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,#3a3a3c,#1b1b1d);border:1px solid rgba(255,255,255,.08)}
+  .person .name{font-size:15px;letter-spacing:.14em;color:#cfc9c1}
+  .person .state{display:block;margin-top:6px;font-size:11px;letter-spacing:.16em;color:#6d675f}
+  .person.alive{filter:none;opacity:1;border-color:rgba(232,163,61,.28)}
+  .person.alive .ava{background:radial-gradient(circle at 50% 35%,#8a6a3a,#3a2a18);
+    box-shadow:0 0 18px rgba(232,163,61,.18)}
+  .person.alive .name{color:#efe6d2}
+  .person.alive .state{color:var(--ember)}
+  .person.light-out::after{content:"";position:absolute;left:50%;top:16px;width:1px;height:44px;
+    margin-left:-.5px;background:linear-gradient(rgba(255,255,255,.16),transparent)}
+  .person .photo{width:100%;aspect-ratio:1/1.15;object-fit:cover;object-position:50% 18%;
+    border-radius:2px;display:block;margin-bottom:10px;filter:grayscale(1) contrast(1.02);opacity:.9}
+  .person.has-photo{padding:8px 8px 12px}
+  .person .src{display:block;margin-top:8px;font-size:10.5px;color:#5f5a54;letter-spacing:.08em}
+  .person .age{display:block;margin-top:4px;font-size:10.5px;color:#5f5a54;letter-spacing:.1em}
+  .person.namecard{padding:22px 12px 20px;display:flex;flex-direction:column;justify-content:center;min-height:88px}
+  .person.namecard .name{font-size:16px}
+  .person.namecard::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;
+    background:linear-gradient(90deg,rgba(232,163,61,.55),rgba(232,163,61,0))}
+  .hl{color:var(--ember)}
+  .namelist{margin:18px 0 0;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.012)}
+  .namelist summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:13.5px;letter-spacing:.1em;color:#b8b1a8}
+  .namelist summary::-webkit-details-marker{display:none}
+  .namelist summary::after{content:" ▾";color:#7d7468}
+  .namelist[open] summary::after{content:" ▴"}
+  .namelist[open] summary{border-bottom:1px solid var(--line);color:#e6ded2}
+  .namelist .nl-body{padding:14px 16px 6px}
+  .namelist .nl-body p{margin:0 0 12px;font-size:14.5px;line-height:2.05;color:#b8b1a8}
+  .portrait{display:block;margin:20px 0 0;border:1px solid var(--line);border-radius:2px;overflow:hidden;
+    background:#000;text-decoration:none}
+  .portrait img{display:block;width:100%;height:auto}
+  .portrait .cap{display:block;padding:10px 14px;font-size:12px;color:#6f6862;letter-spacing:.06em;
+    border-top:1px solid var(--line);background:rgba(255,255,255,.012)}
+  .ack-group{margin:28px 0 0}
+  .ack-group h3{font-size:13px;letter-spacing:.24em;color:var(--bone);font-weight:500;margin:0 0 6px}
+  .ack-group .gintro{color:#837c74;font-size:14px;line-height:2;margin:0 0 18px}
+  .ack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .ack{border:1px solid var(--line);border-radius:2px;padding:16px 16px 14px;background:rgba(255,255,255,.012)}
+  .ack .n{font-size:15.5px;letter-spacing:.1em;color:#e6ded2}
+  .ack .o{display:block;margin-top:5px;font-size:11.5px;color:#7d766e;letter-spacing:.08em}
+  .ack .r{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.1em;color:var(--ember);
+    border:1px solid rgba(232,163,61,.28);border-radius:999px;padding:2px 9px}
+  .ack .d{margin:10px 0 0;font-size:13.5px;line-height:1.95;color:#b8b1a8}
+  .ack .s{display:block;margin-top:10px;font-size:11px;color:#615b55}
+  .ack .s a{color:#7d7468;text-decoration:none;border-bottom:1px dotted rgba(125,116,104,.5)}
+  .ack .srcdd{margin-top:12px;border-top:1px solid rgba(233,230,225,.08);padding-top:10px}
+  .ack .srcdd summary{cursor:pointer;list-style:none;font-size:11.5px;letter-spacing:.12em;color:#7d7468}
+  .ack .srcdd summary::-webkit-details-marker{display:none}
+  .ack .srcdd summary::after{content:" ▾";opacity:.6}
+  .ack .srcdd[open] summary::after{content:" ▴"}
+  .ack .srcdd ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .ack .srcdd li{font-size:12px}
+  .ack .srcdd li::before{content:none}
+  .ack .srcdd a{color:#9a8f7f;text-decoration:none;border-bottom:1px dotted rgba(154,143,127,.45)}
+  .ack .srcdd a:hover{color:var(--ember)}
+  .person .src a{color:#6f6862;text-decoration:none;border-bottom:1px dotted rgba(111,104,98,.5)}
+  @media (prefers-reduced-motion: reduce){.candle .flame{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="years"><em>1937.12.13</em> — <span id="today">2026.12.13</span></div>
+    <h1>南京大屠杀死难者国家公祭日</h1>
+    <div class="sub">南京大屠杀惨案发生 <strong id="anniv">89</strong> 周年 · <span id="ordinal">第十三个</span>国家公祭日</div>
+    <div class="clock">
+      <span id="bjdate">—</span><span class="sep">·</span><span id="bjtime">--:--:--</span>
+      <span class="tz">北京时间 UTC+8 · <span id="timesrc">校时中…</span></span>
+    </div>
+    <div class="countdown" id="countdown"></div>
+  </header>
+
+  <div class="num">
+    <div class="big">300000</div>
+    <div class="cap">遇 难 同 胞</div>
+  </div>
+
+  <div class="candle" aria-hidden="true">
+    <div class="body"><div class="flame"></div></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>那一年冬天</h2>
+    <p>1937 年 12 月 13 日，侵华日军攻陷南京。此后六周，南京城内及周边发生大规模屠杀、强奸、纵火与抢劫，30 余万同胞惨遭杀戮，无数家庭支离破碎。</p>
+    <p>这是人类文明史上极为黑暗的一页。它不是一个抽象的数字，而是三十万个具体的人——有名字，有家人，有未竟的一生。</p>
+  </section>
+
+  <section>
+    <h2>今天，我们记得</h2>
+    <div class="facts">
+      <div class="fact"><b>公祭日</b><span>第十二届全国人大常委会第七次会议决定，将 12 月 13 日设立为南京大屠杀死难者国家公祭日。<span id="ordinal2">2026 年是第十三个</span>。</span></div>
+      <div class="fact"><b>今日仪式</b><span>12 月 13 日上午 10 时，公祭仪式在侵华日军南京大屠杀遇难同胞纪念馆集会广场举行：升国旗、下半旗、默哀、敬献花圈。</span></div>
+      <div class="fact"><b>全城默哀</b><span>10 时整，南京拉响防空警报，汽车停驶鸣笛，行人就地默哀一分钟。</span></div>
+      <div class="fact"><b>登记在册幸存者</b><span>截至 <span id="survivorDate">2026 年 12 月 3 日</span>，登记在册的在世幸存者仅剩 <strong id="survivorCount">19 位</strong>。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>今年，他们离开了</h2>
+    <p class="muted">2026 年，馆方与新华社报道中提及的离世幸存者：</p>
+    <div class="wall" id="deceasedWall"></div>
+    <p class="muted small-note">
+      姓名、日期与照片均取自馆方公开报道（照片为官网页外链，版权归原权利人）。<br>
+      完整照片墙与更多史料，请见
+      <a href="https://www.19371213.com.cn/" target="_blank" rel="noopener noreferrer">侵华日军南京大屠杀遇难同胞纪念馆</a>。
+    </p>
+  </section>
+
+  <section>
+    <h2>仍在的 19 位</h2>
+    <p class="muted">截至 2026 年 12 月，登记在册的在世幸存者。年龄为新华社报道时标注。</p>
+    <div class="wall" id="livingWall"></div>
+    <p class="muted small-note" id="livingNote"></p>
+  </section>
+
+  <section>
+    <h2>百人群像</h2>
+    <p class="muted">
+      新华社《2026 南京大屠杀幸存者百人群像实录》。整幅影像中，<span class="hl">彩色为在世</span>，黑白为已故。
+    </p>
+    <a class="portrait" id="groupLink" href="https://imgs.xinhuanet.com/photo/20261212/1c1beea181cc49d98e3cc84514d977c2/c.html" target="_blank" rel="noopener noreferrer">
+      <img src="https://imgs.xinhuanet.com/photo/20261212/1c1beea181cc49d98e3cc84514d977c2/202612121c1beea181cc49d98e3cc84514d977c2_38a77fd52fec49468b290f7e34b24797.JPG" alt="南京大屠杀幸存者百人群像（新华社）" loading="lazy">
+      <span class="cap">新华社记者 韩瑜庆 季春鹏 李响 摄 · 点击查看原文</span>
+    </a>
+  </section>
+
+  <section>
+    <h2>遇难者名单墙</h2>
+    <p class="muted">
+      1995 年建墙时刻下 3,000 个名字，此后陆续增刻。2019 年 11 月 29 日，
+      周万荣的名字成为墙上的第 <span class="hl">10,665</span> 个。
+    </p>
+    <details class="namelist">
+      <summary>为什么墙上只有一万多个名字？</summary>
+      <div class="nl-body">
+        <p>南京大屠杀的遇难者超过 30 万，但其中绝大多数人没有留下姓名——没有户籍、没有照片、没有墓碑，只有亲友口耳相传的记忆。</p>
+        <p>名单墙上的 10,665 个名字，是经过多年查证、由家属与研究者一点点确认下来的。每增刻一个名字，往往要跨省走访、比对族谱与证言。</p>
+        <p>墙外的三十多万人，连名字都没能留下。这正是这座墙存在的意义：用能被念出的名字，替不能被念出的那些人作证。</p>
+      </div>
+    </details>
+    <p class="muted small-note">
+      完整名录仅存于纪念馆实体名单墙与馆方档案，馆方未公开可下载的电子名录，因此本页不复制名单。<br>
+      延伸阅读：
+      <a href="https://www.19371213.com.cn/" target="_blank" rel="noopener noreferrer">侵华日军南京大屠杀遇难同胞纪念馆</a>
+      ·
+      <a href="http://www.cngongji.cn/" target="_blank" rel="noopener noreferrer">国家公祭网</a>
+    </p>
+  </section>
+
+  <section id="ackSection">
+    <h2>鸣谢</h2>
+    <p class="muted" id="ackIntro"></p>
+    <div id="ackGroups"></div>
+    <p class="muted small-note">
+      仅列部分代表人士，非完整名单。事迹依据纪念馆官网与国家档案局公开资料整理。
+    </p>
+  </section>
+
+  <section>
+    <h2>记住的意义</h2>
+    <ul>
+      <li>记住死难者，是为了让他们的名字不被时间抹去。</li>
+      <li>记住历史，不是为了延续仇恨，而是为了让悲剧不再重演。</li>
+      <li>记住真相，是对抗遗忘与否认最朴素、也最坚定的方式。</li>
+    </ul>
+  </section>
+
+  <div class="quote">
+    昭昭前事，惕惕后人。<br>
+    铭记历史，珍爱和平。
+    <small>—— 国家公祭日的核心要义</small>
+  </div>
+
+  <footer>
+    <p>本页为个人纪念页面，非官方站点。资料参考：新华社、央视新闻、侵华日军南京大屠杀遇难同胞纪念馆公开报道（2026-12-13）。</p>
+    <p>若有事实错漏，以官方发布为准。<span class="small">· 1213.firefly0619.xyz</span></p>
+
+    <div class="footer-block">
+      <h3>反馈</h3>
+      <p>
+        发现事实错误、图片/资料版权问题，或希望下架某条内容，请联系：
+        <a href="mailto:feedback@firefly0619.xyz">feedback@firefly0619.xyz</a>
+        <span class="small">（会尽快处理；如涉版权争议，先行下架）</span>
+      </p>
+    </div>
+
+    <div class="footer-block">
+      <h3>AI 披露</h3>
+      <p>
+        本页面的结构、代码与文案整理由 AI 辅助完成（DeepSeek Harness）。
+        其中姓名、日期、照片、引文等事实，均来自纪念馆官网与新华社、央视等公开报道，并逐条标注来源；
+        AI 不生成史实、不虚构人物。
+      </p>
+      <p>
+        页面内容经人工核对后发布。如与官方发布不一致，一律以官方为准；
+        欢迎通过上方邮箱指出错误。
+      </p>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 时间：服务端校时 + 北京时间（UTC+8） ---------- */
+  var BJ_OFFSET = 8 * 3600 * 1000;
+  var clockSkew = 0;          /* 服务端时间 - 本机时间（毫秒） */
+  var timeSynced = false;
+
+  function bjNow() {
+    /* 用"已校时"的时间戳 + 8h，当作 UTC 读，getUTC* 取到的就是北京时间 */
+    return new Date(Date.now() + clockSkew + BJ_OFFSET);
+  }
+
+  function syncTime() {
+    if (!window.fetch) return;
+    var t0 = Date.now();
+    fetch('/api/time', { cache: 'no-store', headers: { 'accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || typeof j.now !== 'number') return;
+        var t1 = Date.now();
+        var rtt = t1 - t0;                 /* 往返耗时，粗略补偿一半 */
+        clockSkew = j.now + rtt / 2 - t1;
+        timeSynced = true;
+        set('timesrc', j.source ? ('时间源 ' + j.source) : '服务端校时');
+      })
+      .catch(function () {
+        set('timesrc', '本机时钟（校时失败）');
+      });
+  }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  var cn = ['零','一','二','三','四','五','六','七','八','九'];
+  function cnNum(n){
+    if (n <= 9) return cn[n];
+    if (n === 10) return '十';
+    if (n < 20) return '十' + cn[n % 10];
+    if (n < 100) {
+      var t = cn[Math.floor(n / 10)] + '十';
+      return n % 10 ? t + cn[n % 10] : t;
+    }
+    return String(n);
+  }
+  function set(id, val){ var el = document.getElementById(id); if (el) el.textContent = val; }
+
+  /* ---------- 幸存者数字：优先取 /api/survivors，失败时用页面内置值 ---------- */
+  var SURVIVOR = { date: '2026 年 12 月 3 日', count: '19 位' };
+
+  function loadSurvivors() {
+    if (!window.fetch) return;
+    fetch('/api/survivors', { headers: { 'accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || typeof j.count !== 'number') return;
+        SURVIVOR.count = j.count + ' 位';
+        if (j.asOf) {
+          var d = String(j.asOf);           /* "2026-12-03" → "2026 年 12 月 3 日" */
+          var m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (m) SURVIVOR.date = m[1] + ' 年 ' + (+m[2]) + ' 月 ' + (+m[3]) + ' 日';
+        }
+        set('survivorDate', SURVIVOR.date);
+        set('survivorCount', SURVIVOR.count);
+      })
+      .catch(function () { /* 静默失败，保留内置值 */ });
+  }
+
+  /* ---------- 本年度离世者姓名墙（不收录照片） ---------- */
+  function loadDeceased() {
+    var wall = document.getElementById('deceasedWall');
+    if (!wall || !window.fetch) return;
+    /* 每分钟换一个查询串，避免 CDN/浏览器缓存住旧名单 */
+    var bust = Math.floor(Date.now() / 60000);
+    fetch('/api/deceased?t=' + bust, { headers: { 'accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.deceased || !j.deceased.length) return;
+        wall.innerHTML = '';
+        j.deceased.forEach(function (p) {
+          var card = document.createElement('div');
+          card.className = 'person light-out' + (p.photo ? ' has-photo' : '');
+          var head;
+          if (p.photo) {
+            head = document.createElement('img');
+            head.className = 'photo';
+            head.alt = p.name + ' 生前照片';
+            head.loading = 'lazy';
+            /* 直连官网（已实测允许外链）；失败再走本地代理，最后退成占位圆 */
+            var tried = 0;
+            head.onerror = function () {
+              tried += 1;
+              if (tried === 1) {
+                head.src = '/api/photo?u=' + encodeURIComponent(p.photo);
+                return;
+              }
+              var ph = document.createElement('div'); ph.className = 'ava';
+              if (head.parentNode) head.parentNode.replaceChild(ph, head);
+            };
+            head.src = p.photo;
+          } else {
+            head = document.createElement('div'); head.className = 'ava';
+          }
+          var name = document.createElement('span'); name.className = 'name'; name.textContent = p.name || '';
+          var st = document.createElement('span'); st.className = 'state';
+          var dot = function (s) { return s ? String(s).replace(/-/g, '.') : ''; };
+          var born = p.born ? dot(p.born) : '生年不详';
+          st.textContent = born + ' — ' + (dot(p.passed) || '');
+          card.appendChild(head); card.appendChild(name); card.appendChild(st);
+          if (p.age) {
+            var ageLine = document.createElement('span');
+            ageLine.className = 'age';
+            ageLine.textContent = '享年 ' + p.age;
+            card.appendChild(ageLine);
+          }
+          if (p.photo) {
+            var src = document.createElement('span'); src.className = 'src';
+            if (p.article) {
+              var a = document.createElement('a');
+              a.href = p.article; a.target = '_blank'; a.rel = 'noopener noreferrer';
+              a.textContent = '纪念馆报道';
+              src.appendChild(a);
+            } else { src.textContent = '图：纪念馆'; }
+            card.appendChild(src);
+          }
+          wall.appendChild(card);
+        });
+      })
+      .catch(function () {});
+  }
+
+  /* ---------- 在世幸存者（彩色） ---------- */
+  function loadLiving() {
+    var wall = document.getElementById('livingWall');
+    var note = document.getElementById('livingNote');
+    if (!wall || !window.fetch) return;
+    fetch('/api/living?t=' + Math.floor(Date.now() / 60000), { headers: { 'accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.living || !j.living.length) return;
+        wall.innerHTML = '';
+        j.living.forEach(function (p) {
+          var card = document.createElement('div');
+          card.className = 'person alive namecard';
+          var name = document.createElement('span'); name.className = 'name'; name.textContent = p.name;
+          var st = document.createElement('span'); st.className = 'state';
+          st.textContent = p.age ? (p.age + ' 岁 · 在世') : '在世';
+          card.appendChild(name); card.appendChild(st);
+          wall.appendChild(card);
+        });
+        if (note) {
+          note.innerHTML = '';
+          var txt = document.createTextNode((j.asOf ? '名单截至 ' + j.asOf + '，' : '') + '来源：');
+          note.appendChild(txt);
+          if (j.source && j.source.url) {
+            var a = document.createElement('a');
+            a.href = j.source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            a.textContent = j.source.name || '新华社';
+            note.appendChild(a);
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  /* ---------- 鸣谢 ---------- */
+  function loadAck() {
+    var host = document.getElementById('ackGroups');
+    var intro = document.getElementById('ackIntro');
+    if (!host || !window.fetch) return;
+    fetch('/api/acknowledgments?t=' + Math.floor(Date.now() / 60000), { headers: { 'accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.groups || !j.groups.length) return;
+        host.innerHTML = '';
+        if (intro) intro.textContent = j.note || '';
+        j.groups.forEach(function (g) {
+          var wrap = document.createElement('div'); wrap.className = 'ack-group';
+          var h3 = document.createElement('h3'); h3.textContent = g.title;
+          wrap.appendChild(h3);
+          if (g.intro) {
+            var gi = document.createElement('p'); gi.className = 'gintro'; gi.textContent = g.intro;
+            wrap.appendChild(gi);
+          }
+          var grid = document.createElement('div'); grid.className = 'ack-grid';
+          (g.people || []).forEach(function (p) {
+            var c = document.createElement('div'); c.className = 'ack';
+            var n = document.createElement('div'); n.className = 'n'; n.textContent = p.name;
+            c.appendChild(n);
+            if (p.orig) {
+              var o = document.createElement('span'); o.className = 'o'; o.textContent = p.orig;
+              c.appendChild(o);
+            }
+            if (p.role) {
+              var r = document.createElement('span'); r.className = 'r'; r.textContent = p.role;
+              c.appendChild(r);
+            }
+            if (p.desc) {
+              var d = document.createElement('p'); d.className = 'd'; d.textContent = p.desc;
+              c.appendChild(d);
+            }
+            if ((p.links && p.links.length) || p.source) {
+              var det = document.createElement('details'); det.className = 'srcdd';
+              var sum = document.createElement('summary'); sum.textContent = '资料来源';
+              det.appendChild(sum);
+              var ul = document.createElement('ul');
+              (p.links || [{ label: '资料', url: p.source }]).forEach(function (l) {
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                a.textContent = l.label;
+                li.appendChild(a); ul.appendChild(li);
+              });
+              det.appendChild(ul);
+              c.appendChild(det);
+            }
+            grid.appendChild(c);
+          });
+          wrap.appendChild(grid);
+          host.appendChild(wrap);
+        });
+      })
+      .catch(function () {});
+  }
+
+  function refresh() {
+    var d  = bjNow();
+    var y  = d.getUTCFullYear();
+    var mo = d.getUTCMonth() + 1;
+    var da = d.getUTCDate();
+    var hh = d.getUTCHours(), mi = d.getUTCMinutes(), ss = d.getUTCSeconds();
+
+    set('today', y + '.12.13');
+    set('anniv', y - 1937);                        /* 1937 年为惨案年 */
+    set('ordinal', '第' + cnNum(y - 2013) + '个');  /* 2014 年为第 1 个 */
+
+    set('bjdate', y + ' 年 ' + mo + ' 月 ' + da + ' 日');
+    set('bjtime', pad(hh) + ':' + pad(mi) + ':' + pad(ss));
+    set('ordinal2', y + ' 年是第' + cnNum(y - 2013) + '个');
+
+    var cd = document.getElementById('countdown');
+    if (cd) {
+      if (mo === 12 && da === 13) {
+        cd.textContent = '今天是南京大屠杀死难者国家公祭日';
+        cd.className = 'countdown today';
+      } else {
+        var todayUtc = Date.UTC(y, mo - 1, da);
+        var target = (mo > 12 || (mo === 12 && da > 13))
+          ? Date.UTC(y + 1, 11, 13)
+          : Date.UTC(y, 11, 13);
+        var days = Math.round((target - todayUtc) / 86400000);
+        cd.textContent = '距下一个国家公祭日还有 ' + days + ' 天';
+        cd.className = 'countdown';
+      }
+    }
+
+    set('survivorDate', SURVIVOR.date);
+    set('survivorCount', SURVIVOR.count);
+  }
+
+  syncTime();
+  refresh();
+  setInterval(refresh, 1000);
+  setInterval(syncTime, 10 * 60 * 1000);   /* 每 10 分钟重新校时 */
+  loadSurvivors();
+  loadDeceased();
+  loadLiving();
+  loadAck();
+})();
+</script>
+</body>
+</html>
