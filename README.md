@@ -119,6 +119,12 @@ python 诊断\tools\secretstore.py list
 
 ## 8. 变更记录
 
+## 7.8 许可
+
+- **代码**（`src/`、`scripts/`）：[MIT](LICENSE)
+- **内容**（文案、整理）：可转载，须署名、非商业 —— 见 [CONTENT-LICENSE.md](CONTENT-LICENSE.md)
+- **照片/史料**：版权归原权利人，本仓库不存储，仅外链引用
+
 | 日期 | 内容 |
 | --- | --- |
 | 2026-12-13 | 初版上线：`1213.firefly0619.xyz`，含动态年份、北京时间校时、离世者肖像墙、在世名单、百人群像 |
