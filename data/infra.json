@@ -1,0 +1,10 @@
+{
+  "d1": {
+    "name": "nj1213-tributes",
+    "id": "f755a767-5277-4f5d-a9dc-743a178a457b",
+    "binding": "DB"
+  },
+  "pages_project": "nj1213",
+  "worker": "nj1213-memorial",
+  "hostname": "1213.firefly0619.xyz"
+}

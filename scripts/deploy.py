@@ -50,10 +50,13 @@ def api(path, method="GET", token="", data=None, headers=None):
             return e.code, {}
 
 
-def upload(token, account_id, worker_js):
+def upload(token, account_id, worker_js, bindings=None):
     import uuid
     boundary = "----dsh" + uuid.uuid4().hex
-    meta = json.dumps({"main_module": "worker.js", "compatibility_date": "2026-12-01"})
+    metadata = {"main_module": "worker.js", "compatibility_date": "2026-12-01"}
+    if bindings:
+        metadata["bindings"] = bindings
+    meta = json.dumps(metadata)
     body = b""
     body += ("--%s\r\nContent-Disposition: form-data; name=\"metadata\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
              % (boundary, meta)).encode()
@@ -86,7 +89,17 @@ def main():
     account_id = z["result"][0]["account"]["id"]
 
     worker_js = (ROOT / "dist" / "worker.js").read_bytes()
-    if not upload(token, account_id, worker_js):
+    bindings = []
+    infra_path = ROOT / "data" / "infra.json"
+    if infra_path.exists():
+        try:
+            infra = json.loads(infra_path.read_text(encoding="utf-8"))
+            d1 = infra.get("d1") or {}
+            if d1.get("id"):
+                bindings.append({"type": "d1", "name": d1.get("binding", "DB"), "id": d1["id"]})
+        except Exception as e:
+            print("读取 data/infra.json 失败：", e)
+    if not upload(token, account_id, worker_js, bindings):
         return 1
 
     # ---- 同步静态首页到 Pages（首页不耗 Worker 额度）----

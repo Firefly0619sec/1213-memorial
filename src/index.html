@@ -49,6 +49,29 @@
   .candle .flame{position:absolute;left:50%;top:-26px;width:14px;height:26px;margin-left:-7px;border-radius:50% 50% 46% 46%;
     background:radial-gradient(circle at 50% 72%, #fff3d0 0%, var(--ember) 45%, rgba(140,47,42,.9) 78%, rgba(140,47,42,0) 100%);
     filter:blur(.4px);animation:flick 2.6s ease-in-out infinite}
+  .candle-btn{background:none;border:0;cursor:pointer;padding:16px 24px 10px;position:relative;
+    display:flex;flex-direction:column;align-items:center;min-width:88px;min-height:76px;
+    margin:48px auto 6px;
+    -webkit-tap-highlight-color:transparent}
+  .candle-btn:focus-visible{outline:1px solid rgba(232,163,61,.55);outline-offset:6px;border-radius:6px}
+  .candle-btn:active .flame,.candle-btn.lit .flame{animation:flick 1.2s ease-in-out infinite;transform:scale(1.15)}
+  .candle-btn .body{display:block}
+  .tribute-petal{position:absolute;top:18px;left:50%;width:9px;height:13px;margin-left:-4.5px;
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#fff,#d8d2c8 70%,#b9b2a6);
+    opacity:0;pointer-events:none}
+  .candle-btn.lit .tribute-petal{animation:petal 2s ease-out forwards}
+  @keyframes petal{
+    0%{opacity:0;transform:translateY(0) scale(.7) rotate(0deg)}
+    15%{opacity:.95}
+    70%{opacity:.75}
+    100%{opacity:0;transform:translateY(-64px) scale(1) rotate(18deg)}
+  }
+  .tribute-count{margin:2px 0 0;text-align:center;font-size:12.5px;letter-spacing:.14em;color:#8a837b;min-height:1.5em}
+  .tribute-count strong{color:#b8b1a8;font-weight:400}
+  @media (prefers-reduced-motion: reduce){
+    .candle-btn.lit .tribute-petal{animation:none;opacity:0}
+    .candle-btn.lit .flame{animation:none}
+  }
   @keyframes flick{0%,100%{transform:scale(1) translateY(0);opacity:.92}
     45%{transform:scale(1.06,.96) translateY(-2px);opacity:1}
     70%{transform:scale(.96,1.04) translateY(1px);opacity:.85}}
@@ -149,9 +172,11 @@
     <div class="cap">遇 难 同 胞</div>
   </div>
 
-  <div class="candle" aria-hidden="true">
-    <div class="body"><div class="flame"></div></div>
-  </div>
+  <button class="candle candle-btn" id="tributeBtn" type="button" aria-label="献上一支烛，寄托哀思">
+    <span class="body"><span class="flame"></span></span>
+    <span class="tribute-petal" aria-hidden="true"></span>
+  </button>
+  <p class="tribute-count" id="tributeCount" aria-live="polite">点一下烛火，献上一支烛</p>
 
   <div class="rule"></div>
 
@@ -500,6 +525,93 @@
         });
       })
       .catch(function () {});
+  }
+
+  /* ---------- 献烛 ---------- */
+  var tributeBtn = document.getElementById('tributeBtn');
+  var tributeCount = document.getElementById('tributeCount');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var localKey = 'tribute:local:' + new Date().toISOString().slice(0, 10);
+  var remote = { today: 0, total: 0, ok: false };
+  var lastMsg = '';
+
+  function renderTribute() {
+    if (!tributeCount) return;
+    if (!remote.ok) return;
+    /* 只在本次点击成功之后才显示"你今日已献"，刷新后不带这个尾巴 */
+    var mine = (lastMsg && lastMsg.indexOf('已献上') === 0) ? ' · 你今日已献' : '';
+    var head = lastMsg ? lastMsg + '，' : '';
+    tributeCount.innerHTML = head + '今日共 <strong>' + remote.today + '</strong> 人献烛 · 累计 <strong>' +
+      remote.total.toLocaleString() + '</strong> 人次' + mine;
+  }
+
+  function loadTributes() {
+    if (!window.fetch) return;
+    fetch('/api/tributes', { cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || typeof j.today !== 'number') return;
+        remote = { today: j.today, total: j.total || 0, ok: true };
+        renderTribute();
+      })
+      .catch(function () {});
+  }
+
+  function localCount() {
+    try { return parseInt(localStorage.getItem(localKey) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+
+  function visitorId() {
+    try {
+      var v = localStorage.getItem('visitor_id');
+      if (v && /^[A-Za-z0-9_-]{8,64}$/.test(v)) return v;
+      v = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID().replace(/-/g, '')
+        : ('v' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+      localStorage.setItem('visitor_id', v);
+      return v;
+    } catch (e) { return ''; }
+  }
+
+  function bumpLocal() {
+    var n = localCount() + 1;
+    try { localStorage.setItem(localKey, String(n)); } catch (e) {}
+    return n;
+  }
+
+  function sendTribute() {
+    if (!window.fetch) { fallback(); return; }
+    var h = { accept: 'application/json' };
+    var vid = visitorId();
+    if (vid) h['X-Visitor'] = vid;
+    fetch('/api/tribute', { method: 'POST', headers: h })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || j.ok === false) { fallback(j && j.reason); return; }
+        remote = { today: j.today, total: j.total, ok: true };
+        if (j.counted) { bumpLocal(); lastMsg = '已献上一支烛'; }
+        else { lastMsg = '今日的心意已记下'; }
+        renderTribute();
+      })
+      .catch(function () { fallback(); });
+    }
+
+  function fallback(reason) {
+    var n = bumpLocal();
+    if (!tributeCount) return;
+    tributeCount.innerHTML = '本机已献 <strong>' + n + '</strong> 次（未联网，仅本地记录）';
+  }
+
+  if (tributeBtn) {
+    tributeBtn.addEventListener('click', function () {
+      tributeBtn.classList.remove('lit');
+      /* 重启动画 */
+      void tributeBtn.offsetWidth;
+      tributeBtn.classList.add('lit');
+      if (reduced) tributeBtn.classList.remove('lit');
+      sendTribute();
+    });
+    loadTributes();
   }
 
   function refresh() {

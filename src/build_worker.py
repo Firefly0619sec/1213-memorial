@@ -335,6 +335,41 @@ async function trustedNow() {{
   return {{ now: edge, source: 'Cloudflare Edge' }};
 }}
 
+/* 北京时间当天日期 YYYY-MM-DD */
+function bjDay() {{
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}}
+
+async function ipHash(request) {{
+  const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
+  const data = new TextEncoder().encode(ip + '|nj1213-2026');
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}}
+
+/* 网络前缀：IPv4 取整段；IPv6 取 /64（同一宽带通常一个 /64，避免地址轮换绕过） */
+function netPrefix(ip) {{
+  if (!ip) return '0.0.0.0';
+  if (ip.includes(':')) {{
+    const parts = ip.split(':');
+    return parts.slice(0, 4).join(':') + '::/64';
+  }}
+  return ip;
+}}
+
+async function netHash(request) {{
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const data = new TextEncoder().encode(netPrefix(ip) + '|nj1213-net');
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}}
+
+/* 访客 ID：前端生成的随机 UUID（不透明、无个人信息）；缺省时退回网络前缀 */
+function visitorId(request) {{
+  const v = (request.headers.get('X-Visitor') || '').trim();
+  return /^[A-Za-z0-9_-]{{8,64}}$/.test(v) ? v : '';
+}}
+
 function json(obj, maxAge) {{
   return new Response(JSON.stringify(obj), {{
     headers: {{
@@ -346,7 +381,7 @@ function json(obj, maxAge) {{
 }}
 
 export default {{
-  async fetch(request) {{
+  async fetch(request, env) {{
     const url = new URL(request.url);
 
     if (url.pathname === '/api/survivors') return json(SURVIVORS, 3600);
@@ -372,6 +407,48 @@ export default {{
           'access-control-allow-origin': '*',
         }},
       }});
+    }}
+
+    if (url.pathname === '/api/tributes') {{
+      try {{
+        const day = bjDay();
+        const t = await env.DB.prepare('SELECT count FROM tributes WHERE day = ?').bind(day).first();
+        const s = await env.DB.prepare('SELECT COALESCE(SUM(count), 0) AS total FROM tributes').first();
+        return json({{ today: (t && t.count) || 0, total: (s && s.total) || 0, date: day }}, 60);
+      }} catch (e) {{
+        return json({{ today: 0, total: 0, error: 'unavailable' }}, 60);
+      }}
+    }}
+
+    if (url.pathname === '/api/tribute' && request.method === 'POST') {{
+      try {{
+        const day = bjDay();
+        const net = await netHash(request);
+        const vid = visitorId(request);
+        const key = vid ? ('v:' + vid) : ('ip:' + net);
+        const row = await env.DB.prepare('SELECT n FROM tribute_ips WHERE day = ? AND ip_hash = ?')
+          .bind(day, key).first();
+        const used = (row && row.n) || 0;
+        let counted = false;
+        if (used === 0) {{
+          /* 同一出口（NAT / 同一 IPv6 /64）每天最多计入 30 个访客，防批量刷 */
+          const c = await env.DB.prepare('SELECT COUNT(*) AS c FROM tribute_ips WHERE day = ? AND net = ?')
+            .bind(day, net).first();
+          if (((c && c.c) || 0) >= 30) {{
+            return json({{ ok: true, counted: false, reason: 'network_limit' }});
+          }}
+          await env.DB.batch([
+            env.DB.prepare('INSERT INTO tributes (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1').bind(day),
+            env.DB.prepare('INSERT INTO tribute_ips (day, ip_hash, n, net) VALUES (?, ?, 1, ?) ON CONFLICT(day, ip_hash) DO UPDATE SET n = n + 1').bind(day, key, net),
+          ]);
+          counted = true;
+        }}
+        const t = await env.DB.prepare('SELECT count FROM tributes WHERE day = ?').bind(day).first();
+        const s = await env.DB.prepare('SELECT COALESCE(SUM(count), 0) AS total FROM tributes').first();
+        return json({{ ok: true, counted, today: (t && t.count) || 0, total: (s && s.total) || 0, date: day }});
+      }} catch (e) {{
+        return json({{ ok: false, reason: 'error' }}, 0);
+      }}
     }}
 
     if (url.pathname === '/api/photo') {{
