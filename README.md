@@ -120,6 +120,8 @@ python -m http.server 8808 --directory dist/site
 
 详细步骤见 [docs/更新手册.md](docs/更新手册.md)。
 
+规划设计见 [docs/献花功能设计.md](docs/献花功能设计.md)（献烛计数，未实现）。
+
 ---
 
 ## 参与
