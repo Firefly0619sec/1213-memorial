@@ -21,7 +21,7 @@ sys.path.insert(0, str(pathlib.Path.home() / "Documents" / "deepseek-harness" /
 import secretstore  # noqa: E402
 
 WORKER = "nj1213-memorial"
-HOSTNAME = "1213.firefly0619.xyz"
+HOSTNAME = "nankingmassacre1213.firefly0619.xyz"
 ZONE = "firefly0619.xyz"
 ACCOUNT_ID = "d864672494b62a4200d199cbcb718f39"
 PAGES_PROJECT = "nj1213"

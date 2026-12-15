@@ -28,7 +28,7 @@ deceased = json.loads((DATA / "deceased.json").read_text(encoding="utf-8"))
 living = json.loads((DATA / "living.json").read_text(encoding="utf-8"))
 ack = json.loads((DATA / "acknowledgments.json").read_text(encoding="utf-8"))
 
-SITE_URL = "https://1213.firefly0619.xyz/"
+SITE_URL = "https://nankingmassacre1213.firefly0619.xyz/"
 
 
 # ---------------------------------------------------------------- 数据加工
@@ -237,7 +237,7 @@ def make_images():
                                                    ord_cn(deceased.get("year", 2026) - 2013)),
             font=font(32), fill="#9a948e")
     dd.text((90, 420), "300000", font=font(120), fill="#f2ece3")
-    dd.text((90, 560), "铭记历史　珍爱和平　·　1213.firefly0619.xyz", font=font(26), fill="#8f887f")
+    dd.text((90, 560), "铭记历史　珍爱和平　·　nankingmassacre1213.firefly0619.xyz", font=font(26), fill="#8f887f")
     # 烛火
     dd.ellipse((980, 380, 1030, 450), fill="#e8a33d")
     dd.rectangle((998, 450, 1014, 560), fill="#d8d2c8")
@@ -317,7 +317,7 @@ Allow: /
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://1213.firefly0619.xyz/sitemap.xml
+Sitemap: https://nankingmassacre1213.firefly0619.xyz/sitemap.xml
 `;
 
 async function trustedNow() {{

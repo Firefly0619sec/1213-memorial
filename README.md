@@ -2,7 +2,7 @@
 
 > 1937.12.13 — 今　南京大屠杀死难者国家公祭日
 
-**线上：** https://1213.firefly0619.xyz/
+**线上：** https://nankingmassacre1213.firefly0619.xyz/
 **许可：** 代码 [MIT](LICENSE) · 内容 [署名非商业](CONTENT-LICENSE.md)
 **反馈：** [Issue / PR](https://github.com/Firefly0619sec/1213-memorial/issues) · feedback@firefly0619.xyz
 
@@ -55,7 +55,7 @@
 ## 技术架构
 
 ```
-https://1213.firefly0619.xyz/
+https://nankingmassacre1213.firefly0619.xyz/
 ├── /  /robots.txt  → Cloudflare Pages（静态资产，不耗 Worker 额度）
 └── /api/*          → Cloudflare Worker
         /api/survivors      在世人数
